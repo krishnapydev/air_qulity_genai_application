@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f2">
+    <meta name="description" content="Practical, family-focused routines for winter smog and urban air pollution.">
+    <title>ClearDay — Air quality, made manageable</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="ClearDay home">
+        <span class="brand-mark" aria-hidden="true">✳</span> ClearDay
+      </a>
+      <span class="topbar-note">Small steps. Cleaner air.</span>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">YOUR EVERYDAY AIR-QUALITY GUIDE</p>
+          <h1 id="page-title">Make a clearer-air plan for your family.</h1>
+          <p class="hero-description">Get practical ideas for your commute, your home, and the people you care for—grounded in your routine, not guesswork.</p>
+          <div class="trust-note"><span aria-hidden="true">✓</span> No live AQI claims. No one-size-fits-all promises.</div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sun"></div>
+          <div class="hill hill-back"></div>
+          <div class="hill hill-front"></div>
+          <div class="plant plant-one">♧</div>
+          <div class="plant plant-two">♧</div>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Personalize your air-quality plan">
+        <form id="plan-form" class="profile-card">
+          <div class="card-heading">
+            <div class="step-number">01</div>
+            <div>
+              <p class="eyebrow">A LITTLE ABOUT YOU</p>
+              <h2>Start with your routine</h2>
+            </div>
+          </div>
+          <label for="location">Your city or area <span class="optional">(optional)</span></label>
+          <input id="location" name="location" type="text" maxlength="100" placeholder="e.g. Delhi, India" autocomplete="address-level2">
+
+          <label for="commute">How do you usually get around?</label>
+          <select id="commute" name="commute">
+            <option value="transit">Public transit</option>
+            <option value="walk">Walking or cycling</option>
+            <option value="carpool">Shared rides / carpool</option>
+            <option value="car">Mostly by car</option>
+          </select>
+
+          <label for="home">What is your home air setup?</label>
+          <select id="home" name="home">
+            <option value="windows">Mostly windows and ventilation</option>
+            <option value="filter">We have an air cleaner / filter</option>
+          </select>
+
+          <label for="household">Who should the plan keep in mind?</label>
+          <select id="household" name="household">
+            <option value="general">Our household in general</option>
+            <option value="sensitive">Someone is more sensitive to air pollution</option>
+          </select>
+
+          <button class="primary-button" type="submit">
+            <span>Build my clear-air plan</span><span aria-hidden="true">→</span>
+          </button>
+          <p class="privacy-note">Your answers are only used to create this plan.</p>
+        </form>
+
+        <section id="results" class="results" aria-live="polite" aria-busy="false" aria-labelledby="results-title">
+          <div class="empty-state">
+            <div class="empty-icon" aria-hidden="true">☼</div>
+            <p class="eyebrow">YOUR PLAN, YOUR PACE</p>
+            <h2 id="results-title">Useful changes, one at a time.</h2>
+            <p>Tell us a little about your day and we’ll suggest realistic ways to cut emissions and make indoor air more comfortable.</p>
+            <div class="tip-strip"><span aria-hidden="true">↗</span><span>Every suggestion explains the difference it can make—and what it can’t.</span></div>
+          </div>
+        </section>
+      </section>
+
+      <section class="bottom-note" aria-label="Important information">
+        <span class="note-icon" aria-hidden="true">i</span>
+        <p>Air quality changes by the hour and from street to street. Use your local official air-quality updates for current conditions and follow local health guidance.</p>
+      </section>
+    </main>
+    <footer><span>ClearDay</span><span>Care for your air. Care for each other.</span></footer>
+  </body>
+</html>
