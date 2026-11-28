@@ -1,0 +1,6 @@
+{
+  "name": "BreatheWise",
+  "description": "Family and community winter smog navigation assistant with low-emission daily routines, indoor air quality hacks, and local Maps-grounded clean-air guidance.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
