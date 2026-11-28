@@ -21,20 +21,23 @@ function sendJson(res, status, value) {
 
 function readJson(req) {
   return new Promise((resolve, reject) => {
-    let body = "";
+    const chunks = [];
     let size = 0;
+    let tooLarge = false;
     req.on("data", (chunk) => {
+      if (tooLarge) return;
       size += chunk.length;
       if (size > MAX_BODY_BYTES) {
+        tooLarge = true;
         reject(Object.assign(new Error("Request body is too large"), { status: 413 }));
-        req.destroy();
         return;
       }
-      body += chunk;
+      chunks.push(chunk);
     });
     req.on("end", () => {
+      if (tooLarge) return;
       try {
-        resolve(JSON.parse(body));
+        resolve(JSON.parse(Buffer.concat(chunks).toString("utf8")));
       } catch {
         reject(Object.assign(new Error("Request body must be valid JSON"), { status: 400 }));
       }
@@ -124,6 +127,11 @@ async function generateWithAI(profile) {
 
 function createServer() {
   return http.createServer(async (req, res) => {
+    if (req.method === "GET" && req.url === "/favicon.ico") {
+      res.writeHead(204);
+      res.end();
+      return;
+    }
     if (req.method === "POST" && req.url === "/api/advice") {
       let raw;
       try {
